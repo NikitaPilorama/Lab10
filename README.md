@@ -19,11 +19,27 @@ java -cp out Main demo.txt
 
 В папке [models](models) находятся [текстовый анализ](models/analysis.html), исходники PlantUML и диаграммы.
 
-- [Исходная диаграмма классов](models/forward_engineering.png) и [диаграмма после обратного инжиниринга](models/reverse_engineering.png)
-- [Диаграмма прецедентов](models/usecases.png)
-- [Диаграмма последовательности](models/sequence.png) и [диаграмма активностей](models/activity.png) для прецедента «Учесть участие в проекте»
-
 [Generate.java](tools/Generate.java) создаёт каркас классов из исходной модели. Методы в [Domain.java](src/Domain.java) и ввод данных в [Main.java](src/Main.java) написаны вручную. [Reverse.java](tools/Reverse.java) строит итоговую диаграмму по скомпилированным классам и берёт кратности связей из исходной модели.
+
+### [Исходная диаграмма классов](models/forward_engineering.png)
+
+![Исходная диаграмма классов](models/forward_engineering.png)
+
+### [Диаграмма после обратного инжиниринга](models/reverse_engineering.png)
+
+![Диаграмма после обратного инжиниринга](models/reverse_engineering.png)
+
+### [Диаграмма прецедентов](models/usecases.png)
+
+![Диаграмма прецедентов](models/usecases.png)
+
+### [Диаграмма последовательности](models/sequence.png) для прецедента «Учесть участие в проекте»
+
+![Диаграмма последовательности](models/sequence.png)
+
+### [Диаграмма активностей](models/activity.png) для прецедента «Учесть участие в проекте»
+
+![Диаграмма активностей](models/activity.png)
 
 ## Скриншоты
 
