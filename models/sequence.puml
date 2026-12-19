@@ -1,0 +1,27 @@
+@startuml
+title Учесть участие в проекте • новый проект
+hide footbox
+autonumber
+actor "Оператор УИС" as op
+participant "app : Main" as app
+participant "university : University" as u
+participant "r : ResearchAssociate" as r
+op -> app : project|101|Атлас|2026-02-01|2026-11-30|120
+app -> app : execute(line)
+app -> u : assignProject(id, name, start, end, hours)
+activate u
+u -> u : researcher(id)
+create participant "p : Project" as p
+u -> p : Project(name, start, end)
+u -> r : join(p, hours)
+activate r
+create participant "entry : Participation" as e
+r -> e : Participation(p, hours)
+note over r : Запись добавлена в work
+r --> u : участие учтено
+deactivate r
+note over u : Проект добавлен в projects
+u --> app : операция завершена
+deactivate u
+app --> op : OK и исходная команда
+@enduml

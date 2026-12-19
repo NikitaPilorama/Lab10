@@ -1,0 +1,98 @@
+@startuml
+title Университетская информационная система • классы Java
+skinparam classAttributeIconSize 0
+skinparam nodesep 40
+skinparam ranksep 55
+class AdministrativeEmployee {
+  ~AdministrativeEmployee(int, String, String)
+}
+class Course {
+  ~final id : int
+  ~final name : String
+  ~final weeklyDuration : double
+  ~Course(int, String, double)
+}
+abstract class Employee {
+  ~final ssNo : int
+  ~final name : String
+  ~final email : String
+  ~Employee(int, String, String)
+}
+class Faculty {
+  ~final name : String
+  ~dean : Employee
+  ~final institutes : Map<String, Institute>
+  ~Faculty(String, Employee, Institute)
+  ~find(String) : Institute
+}
+class Institute {
+  ~final name : String
+  ~final address : String
+  ~Institute(String, String)
+}
+class Lecturer {
+  ~final courses : Set<Course>
+  ~Lecturer(ResearchAssociate, Course)
+  ~addCourse(Course) : void
+}
+class Main {
+  -final university : University
+  +Main()
+  +{static} main(String[]) : void
+  -execute(String) : void
+  -number(String) : int
+  -show() : void
+}
+class Participation {
+  ~final project : Project
+  ~final hours : int
+  ~Participation(Project, int)
+}
+class Project {
+  ~final name : String
+  ~final start : LocalDate
+  ~final end : LocalDate
+  ~Project(String, LocalDate, LocalDate)
+}
+class ResearchAssociate {
+  ~final fieldOfStudy : String
+  ~final institutes : Set<Institute>
+  ~final work : List<Participation>
+  ~ResearchAssociate(int, String, String, String, Institute)
+  ~attach(Institute) : void
+  ~join(Project, int) : void
+}
+class University {
+  ~final staff : Map<Integer, Employee>
+  ~final faculties : Map<String, Faculty>
+  ~final projects : Map<String, Project>
+  ~final courses : Map<Integer, Course>
+  -checkNew(int) : void
+  -faculty(String) : Faculty
+  -researcher(int) : ResearchAssociate
+  ~University()
+  ~addAdmin(int, String, String) : void
+  ~addInstitute(String, String, String, int) : void
+  ~appoint(String, int) : void
+  ~assignProject(int, String, LocalDate, LocalDate, int) : void
+  ~attach(int, String, String) : void
+  ~hire(int, String, String, String, String, String) : void
+  ~numberOfEmployees() : int
+  ~openFaculty(String, String, String, int, String, String, String) : void
+  ~teach(int, int, String, double) : void
+}
+Employee <|-- AdministrativeEmployee
+Faculty "0..1" --> "1" Employee : декан
+Faculty "1" *-- "1..*" Institute
+ResearchAssociate <|-- Lecturer
+Lecturer "1..*" -- "1..*" Course : ведёт
+Main --> University : university
+Participation "1..*" --> "1" Project
+Employee <|-- ResearchAssociate
+Institute "1..*" o-- "1..*" ResearchAssociate
+ResearchAssociate "1" -- "0..*" Participation
+University "1" o-- "1..*" Employee
+University "1" *-- "1..*" Faculty
+University --> Project : projects
+University --> Course : courses
+@enduml

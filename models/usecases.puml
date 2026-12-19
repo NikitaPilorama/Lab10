@@ -1,0 +1,28 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam ranksep 65
+actor "Оператор УИС" as op
+rectangle "Университетская информационная система" {
+  usecase "Открыть факультет" as faculty
+  usecase "Создать кафедру" as institute
+  usecase "Назначить декана" as dean
+  usecase "Зарегистрировать административного\nсотрудника" as admin
+  usecase "Принять научного сотрудника" as hire
+  usecase "Прикрепить исследователя\nк дополнительной кафедре" as attach
+  usecase "Учесть участие в проекте" as project
+  usecase "Назначить преподавателя\nна курс" as course
+  usecase "Просмотреть структуру, штат\nи нагрузку" as show
+  usecase "Получить справку по командам" as help
+}
+op -- faculty
+op -- institute
+op -- dean
+op -- admin
+op -- hire
+op -- attach
+op -- project
+op -- course
+op -- show
+op -- help
+@enduml

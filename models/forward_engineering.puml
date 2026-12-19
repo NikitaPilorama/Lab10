@@ -1,0 +1,60 @@
+@startuml
+title Университетская информационная система • структура данных
+skinparam classAttributeIconSize 0
+hide empty methods
+class University {
+  ~final Map<Integer, Employee> staff
+  ~final Map<String, Faculty> faculties
+  ~final Map<String, Project> projects
+  ~final Map<Integer, Course> courses
+}
+abstract class Employee {
+  ~final int ssNo
+  ~final String name
+  ~final String email
+}
+class AdministrativeEmployee {
+}
+class ResearchAssociate {
+  ~final String fieldOfStudy
+  ~final Set<Institute> institutes
+  ~final List<Participation> work
+}
+class Lecturer {
+  ~final Set<Course> courses
+}
+class Faculty {
+  ~final String name
+  ~Employee dean
+  ~final Map<String, Institute> institutes
+}
+class Institute {
+  ~final String name
+  ~final String address
+}
+class Project {
+  ~final String name
+  ~final LocalDate start
+  ~final LocalDate end
+}
+class Participation {
+  ~final Project project
+  ~final int hours
+}
+class Course {
+  ~final int id
+  ~final String name
+  ~final double weeklyDuration
+}
+Employee <|-- AdministrativeEmployee
+Employee <|-- ResearchAssociate
+ResearchAssociate <|-- Lecturer
+University "1" *-- "1..*" Faculty
+University "1" o-- "1..*" Employee
+Faculty "0..1" --> "1" Employee : декан
+Faculty "1" *-- "1..*" Institute
+Institute "1..*" o-- "1..*" ResearchAssociate
+ResearchAssociate "1" -- "0..*" Participation
+Participation "1..*" --> "1" Project
+Lecturer "1..*" -- "1..*" Course : ведёт
+@enduml
